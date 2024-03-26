@@ -24,6 +24,37 @@ When participants attempt to join an event, the system checks the current role b
 
 Participants exceeding the offset are placed on the waiting list until balance conditions are met.
 
+Example:
+```js
+// Current situation
+const participants = {
+  leaders: [ // 3
+    { id: "id-leader-1" },
+    { id: "id-leader-2" },
+    { id: "id-leader-2" }
+  ],
+  followers: [ // 3
+    { id: "id-follower-1" },
+    { id: "id-follower-2" },
+    { id: "id-follower-2" }
+  ]
+}
+const event = {
+  id: "event-id",
+  min_capacity: 10,
+  max_capacity: 1,
+  leader_offset: 2,
+  follower_offset 3,
+}
+```
+
+- When a new leader will join -> new leader amount = 4 & new follower amount = 3 -> Offset is 1 leader
+- When a new leader will join -> new leader amount = 5 & new follower amount = 3 -> Offset is 2 leader (MAX leader offset)
+- When a new leader will join -> REJECTED -> waiting list cause the offset rule is reached
+- When a new follower will join -> new leader amount = 5 & new follower amount = 4 -> Offset is 1 leader -> GRAB FIRST IN in waiting list leader -> leader increase to 6 then
+- When a new leader will join -> REJECTED -> waiting list cause the offset rule is reached
+- When a new follower will join -> REJECTED -> min_capacity is reached -> add follower in waiting list
+
 ## Waiting List Management
 
 Participants on the waiting list may be automatically admitted if new participants join and maintain balance according to offset rules.
